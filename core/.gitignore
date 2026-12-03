@@ -1,0 +1,3 @@
+.aces-local/
+__pycache__/
+*.bak.*

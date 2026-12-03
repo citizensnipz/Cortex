@@ -1,0 +1,8 @@
+{
+  "guidance": "64bab8792e3276ab18c0f86f5e1aa538ec0e531bd7cbfca1445615e4758b33a5",
+  "agents/eng_consistency.toml": "07d0652f8bd7ef3b0f85353b5e4b7b5b2338b962b0d4cdca070bf1dc3b782a06",
+  "agents/eng_correctness.toml": "7bb41b5baee8ed291c09c549c448043219a4cc3209e139ed841e0fcd430d5aa6",
+  "agents/eng_regression.toml": "641afabf10f7bad28d5c3552a11bc4bf9e6efdd92e398c1296f0949492d68d2d",
+  "agents/eng_worker.toml": "80acc6f2562d851a7e18c8a988ac22211b851d363d7af6bdedff876a556fcebe",
+  "skills/engineering-team/SKILL.md": "bcca54dcb564acea9cc43b33b9487160aceb4b2385e62bb0c1ce290f6982fca6"
+}

@@ -1,0 +1,4 @@
+# Merge manually; do not replace existing config or duplicate [agents].
+[agents]
+max_concurrent_threads_per_session = 8
+max_depth = 1
