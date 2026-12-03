@@ -380,6 +380,7 @@ function resolve(ctx: Context, input: Input, provider?: EmbeddingProvider) {
         category: entry.category,
         nodeType: entry.nodeType,
         authority: entry.authority,
+        sourceAuthority: entry.sourceAuthority,
         verification: entry.verification,
         subject: entry.subject.slice(0, 512),
         content: entry.content.slice(0, 800),
