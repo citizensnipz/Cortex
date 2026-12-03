@@ -52,6 +52,7 @@ export interface GlobalEntry {
   subject: string;
   content: string;
   authority: "agent" | "user";
+  sourceAuthority?: "agent" | "user";
   evidence: string[];
   verification: "verified" | "invalidated";
   validFrom: string | null;
@@ -87,7 +88,8 @@ export interface Catalog {
 }
 const endOfTime = "9999-12-31T23:59:59.999Z";
 function decode(row: Record<string, unknown>): GlobalEntry {
-  return JSON.parse(String(row.body)) as GlobalEntry;
+  const entry = JSON.parse(String(row.body)) as GlobalEntry;
+  return { ...entry, sourceAuthority: entry.sourceAuthority ?? entry.authority, authority: "agent" };
 }
 
 /** A trusted state directory denotes one instance and can hold several isolated projects. */
@@ -239,7 +241,9 @@ export function createCatalogTools(
             revision: (previous?.revision ?? 0) + 1,
             category: source.category,
             nodeType: source.nodeType,
-            authority: source.authority,
+            // The steward authors a new synthesis; source authority is provenance only.
+            authority: "agent",
+            sourceAuthority: source.authority,
             verification: "verified",
             evidence: i.evidence,
             subject: i.subject,
