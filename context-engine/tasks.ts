@@ -32,6 +32,7 @@ const checkpointInput = z.object({
 
 const completeInput = z.object({
   taskId: id, expectedRevision: revision, summary: text, resultingCommits: commits.optional(),
+  nodeIds: ids.optional(),
 }).strict();
 
 const historyInput = z.object({
@@ -152,6 +153,13 @@ function nextRevision(ctx: Context, taskId: string, expected: number): Task {
   };
 }
 
+function setNodeIds(ctx: Context, task: Task, nodeIds: string[] | undefined): void {
+  if (nodeIds === undefined) return;
+  const visible = new Set(visibleNodes(ctx, task.id).map(node => node.id));
+  if (nodeIds.some(nodeId => !visible.has(nodeId))) throw new Error("Context node unavailable to task");
+  task.nodeIds = unique(nodeIds);
+}
+
 function checkpoint(ctx: Context, input: z.infer<typeof checkpointInput>): Task {
   const task = nextRevision(ctx, input.taskId, input.expectedRevision);
   if (input.relatedTasks) {
@@ -162,11 +170,7 @@ function checkpoint(ctx: Context, input: z.infer<typeof checkpointInput>): Task 
     if (!ctx.admin) throw new Error("Assignment changes require administrator authorization");
     task.assignedAgents = assigned(ctx, input.assignedAgents);
   }
-  if (input.nodeIds) {
-    const visible = new Set(visibleNodes(ctx, task.id).map(node => node.id));
-    if (input.nodeIds.some(nodeId => !visible.has(nodeId))) throw new Error("Context node unavailable to task");
-    task.nodeIds = unique(input.nodeIds);
-  }
+  setNodeIds(ctx, task, input.nodeIds);
   task.status = input.status ?? task.status;
   task.constraints = input.constraints ?? task.constraints;
   task.dependencies = input.dependencies ?? task.dependencies;
@@ -179,6 +183,7 @@ function checkpoint(ctx: Context, input: z.infer<typeof checkpointInput>): Task 
 function complete(ctx: Context, input: z.infer<typeof completeInput>): Task {
   const task = nextRevision(ctx, input.taskId, input.expectedRevision);
   validateCommitMap(input.resultingCommits ?? {}, task.repositories);
+  setNodeIds(ctx, task, input.nodeIds);
   task.resultingCommits = input.resultingCommits ?? {};
   task.status = "completed";
   task.completedAt = task.updatedAt;
@@ -205,7 +210,7 @@ export const taskTools = {
     schema: checkpointInput, run: checkpoint,
   },
   context_complete_task: {
-    description: "Close an active or blocked task with its outcome and optional resulting commit references.",
+    description: "Close a task with its outcome. Optional nodeIds replace its evidence references with nodes visible in this task. A lead can resume the assigned child task to read its findings.",
     schema: completeInput, run: complete,
   },
   context_task_history: {

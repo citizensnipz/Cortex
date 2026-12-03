@@ -12,7 +12,7 @@ The server implements MCP stdio using the official TypeScript SDK. Initialize an
 | `context_validate` | Steward verifies or disputes from evidence |
 | `context_promote` | Steward broadens the scope of verified project knowledge |
 | `context_invalidate` | Retire a claim while retaining its revisions |
-| `context_complete_task` | Persist outcome and resulting commits |
+| `context_complete_task` | Persist outcome, resulting commits and optional task-visible evidence references |
 | `context_history`, `context_task_history` | Inspect authorized versions, past relationships and checkpoints |
 
 Instance catalog operations and their additional operator permission are documented in [Global catalog](catalog.md). For example, call `context_begin_task` with `{"objective":"Review installer behavior","acceptanceCriteria":["Confirm rollback preserves prior settings"]}`. Copy its returned `id` into `taskId` for `context_record`. Supply a category, node type, subject, content object, and provenance array. Retrieve it with `context_resolve`, then checkpoint with the task's current revision. Task and node revision counters are independent. Ending the MCP connection leaves the task available to its assigned agents.

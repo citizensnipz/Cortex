@@ -428,7 +428,7 @@ function history(ctx: Context, i: z.infer<typeof historySchema>) {
 export const nodeTools = {
   context_record: {
     description:
-      "Record proposed knowledge with explicit scope and provenance.",
+      "Record proposed knowledge with scope and provenance. For delegated findings, record in the assigned child task. Each sharedWithTasks target requires separate task access.",
     schema: nodeInput,
     run: record,
   },
